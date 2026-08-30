@@ -1,60 +1,109 @@
 # Enterprise AI Infrastructure Architecture
 
-**Designing Secure, Governed, and Supportable AI Infrastructure for Enterprise Environments**
+### Designing Secure, Governed, Observable, and Supportable AI Infrastructure
 
----
+This portfolio presents a vendor-aware but architecture-led reference model for deploying enterprise AI capabilities in regulated and mission-critical environments.
 
-> This repository demonstrates architecture-level thinking, infrastructure governance, and security design for deploying AI safely in regulated, mission-critical enterprise environments. All content is synthetic. No proprietary, confidential, or employer-specific information is included.
+The primary use case is a **Secure Enterprise Retrieval-Augmented Generation Assistant** that retrieves approved standards, policies, procedures, and knowledge resources through identity-aware access controls.
 
----
+The repository connects executive strategy, Zero-Trust architecture, network segmentation, secure retrieval, AI governance, operational readiness, incident response, cost management, and workforce implementation.
 
-## Overview
+> **Scope and integrity statement:** This is an independently developed reference architecture and educational portfolio. All examples are synthetic, generalized, or fictional. No confidential employer information, protected data, proprietary operational metrics, production credentials, real network addresses, or internal architecture from any organization is included.
 
-This portfolio repository presents a complete enterprise reference architecture for deploying AI systems — specifically a **Secure Enterprise RAG (Retrieval-Augmented Generation) Assistant** — in a mission-critical healthcare environment.
+## Portfolio Purpose
 
-The architecture covers every layer of the AI infrastructure stack: network segmentation, identity and access, Zero-Trust design, RAG pipeline security, data classification, observability, operational runbooks, and governance alignment to NIST AI RMF and OWASP LLM Top 10.
+Enterprise AI requires more than a model and user interface. A supportable implementation must address:
 
----
+* Business ownership
+* Identity and access
+* Data classification
+* Network segmentation
+* Secure retrieval
+* Model and tool controls
+* Prompt-injection risk
+* Logging and observability
+* Incident response
+* Service-level expectations
+* Cost governance
+* Workforce readiness
+* Human accountability
 
-## Use Case
+This repository demonstrates how those responsibilities can be organized into one governed architecture.
 
-**"Secure Enterprise RAG Assistant for Architecture Standards"**
+## Reference Use Case
 
-Enterprise users query a governed AI assistant to retrieve approved internal architecture standards, policies, and procedures. The assistant is backed by a secured vector knowledge store, enforced data classification, RBAC-controlled retrieval, and a full audit trail.
+### Secure Enterprise RAG Assistant for Architecture Standards
 
----
+Authorized users query a governed AI assistant to retrieve approved architecture standards, policies, procedures, and operational knowledge.
 
-## Target Roles
+The reference design assumes:
 
-| Role | Relevant Sections |
-|---|---|
-| Enterprise Infrastructure Architect | 01, 02, 04, 06 |
-| Network Solution Architect | 02, 04, 08 |
-| Healthcare Infrastructure Architect | 01, 03, 05, 07 |
-| AI Infrastructure Architect | 02, 03, 05, 06, 08 |
-| Zero-Trust Network Architect | 02, 03, 08 |
-| SD-WAN / SASE Solution Architect | 02, 04, 08 |
-| Technical / Solutions Architect | All |
-| Infrastructure Modernization Architect | 01, 02, 04, 06 |
+* Approved documents are classified before ingestion
+* Retrieval respects the requesting user’s permissions
+* Source systems remain authoritative
+* Vector storage is protected as sensitive derived data
+* Prompts and retrieved content are treated as potentially untrusted
+* Model and tool access is explicitly authorized
+* Consequential actions require human approval
+* Queries, retrieval events, model activity, and outputs are logged
+* Retention and deletion requirements are defined
+* Incident-response and rollback paths exist before deployment
 
----
+## What This Portfolio Demonstrates
+
+* Executive and business-case framing
+* Enterprise AI reference architecture
+* Zero-Trust AI access design
+* Hybrid-cloud connectivity considerations
+* Network segmentation for AI workloads
+* Architecture Decision Records
+* NIST AI RMF governance mapping
+* AI risk and control documentation
+* Secure RAG and knowledge architecture
+* Data-ingestion and retrieval-security patterns
+* Operations, observability, and service management
+* AI incident-response planning
+* Cost-management considerations
+* Synthetic demonstrations and test cases
+* Architecture diagrams
+* Interview and professional-positioning resources
+* Infrastructure-as-Code planning and security requirements
+
+## Current Implementation Boundary
+
+This repository primarily documents architecture, governance, operations, and synthetic demonstration patterns.
+
+The Infrastructure-as-Code section currently provides an implementation roadmap and control requirements. It does not yet contain deployment-ready Terraform modules, automated deployment pipelines, or validated container configurations.
+
+No component should be represented as production-ready until it has completed security review, automated validation, deployment testing, cost analysis, failure testing, rollback testing, and documentation verification.
+
+## Target Audiences
+
+| Audience                             | Primary Value                                                                        |
+| ------------------------------------ | ------------------------------------------------------------------------------------ |
+| CIOs and technology executives       | Business alignment, governance, risk, cost, and implementation oversight             |
+| Enterprise infrastructure architects | Architecture patterns, connectivity, segmentation, and operational ownership         |
+| AI infrastructure architects         | Secure RAG, model access, retrieval, observability, and AI operations                |
+| Network and Zero-Trust architects    | Identity-aware access, segmentation, traffic control, and hybrid connectivity        |
+| Cybersecurity leaders                | Risk registers, threat controls, logging, incident response, and governance          |
+| Cloud and solutions architects       | Reference designs, decision records, service boundaries, and implementation planning |
+| Service-management leaders           | Ownership, service levels, support models, escalation, and lifecycle management      |
+| Educators and workforce leaders      | Applied architecture, governance, lab, and professional-development resources        |
 
 ## Repository Structure
 
-```
+```text
 enterprise-ai-infrastructure-architecture/
 ├── README.md
+├── 30-day-build-plan.md
 ├── 01-executive-brief/
-│   ├── executive-summary.md
-│   ├── business-case.md
-│   ├── architecture-one-pager.md
-│   └── ai-readiness-scorecard.md
+│   └── executive-summary.md
 ├── 02-reference-architecture/
 │   ├── architecture-overview.md
+│   ├── hybrid-cloud-connectivity.md
 │   ├── logical-architecture.md
 │   ├── network-segmentation-model.md
 │   ├── zero-trust-ai-access-model.md
-│   ├── hybrid-cloud-connectivity.md
 │   └── architecture-decision-records/
 │       ├── ADR-001-rag-vs-fine-tuning.md
 │       ├── ADR-002-private-vs-public-llm.md
@@ -62,86 +111,155 @@ enterprise-ai-infrastructure-architecture/
 │       └── ADR-004-ai-gateway-pattern.md
 ├── 03-security-governance/
 │   ├── ai-risk-register.md
+│   ├── data-classification-policy.md
+│   ├── model-access-governance.md
 │   ├── nist-ai-rmf-mapping.md
 │   ├── owasp-llm-top-10-controls.md
-│   ├── data-classification-policy.md
-│   ├── prompt-injection-control-plan.md
-│   └── model-access-governance.md
+│   └── prompt-injection-control-plan.md
 ├── 04-infrastructure-as-code/
-│   ├── terraform-placeholder/
-│   └── docker-compose/
+│   └── README.md
 ├── 05-rag-knowledge-architecture/
-│   ├── rag-design-pattern.md
 │   ├── document-ingestion-pipeline.md
-│   ├── vector-database-model.md
+│   ├── rag-design-pattern.md
 │   ├── retrieval-security.md
-│   └── sample-use-cases.md
+│   ├── sample-use-cases.md
+│   └── vector-database-model.md
 ├── 06-operations-observability/
 │   ├── ai-ops-runbook.md
-│   ├── logging-monitoring-model.md
+│   ├── cost-management.md
 │   ├── incident-response-playbook.md
-│   ├── sla-slo-model.md
-│   └── cost-management.md
+│   ├── logging-monitoring-model.md
+│   └── sla-slo-model.md
 ├── 07-demo-lab/
 │   ├── README.md
 │   ├── sample-prompts.md
 │   ├── test-cases.md
 │   └── synthetic-data/
-│       ├── fake-policy-doc.md
+│       ├── fake-change-request.md
 │       ├── fake-network-standard.md
-│       └── fake-change-request.md
+│       └── fake-policy-doc.md
 ├── 08-diagrams/
 │   ├── enterprise-ai-reference-architecture.mmd
-│   ├── zero-trust-ai-flow.mmd
-│   ├── rag-data-flow.mmd
-│   └── sdwan-ai-edge-architecture.mmd
+│   ├── sdwan-ai-edge-architecture.mmd
+│   └── zero-trust-ai-flow.mmd
 └── 09-portfolio-story/
-    ├── solution-architect-story.md
     ├── interview-talking-points.md
-    └── linkedin-post.md
+    ├── linkedin-post.md
+    └── solution-architect-story.md
 ```
-
----
 
 ## Architecture Pillars
 
-| Pillar | Description |
-|---|---|
-| **Zero-Trust Access** | No implicit trust. Every user, device, and AI request is authenticated, authorized, and logged. |
-| **Secure RAG Pipeline** | Documents are classified, approved, ingested, embedded, and retrieved under strict access controls. |
-| **Network Segmentation** | AI workloads run in dedicated, isolated network zones. No lateral movement to clinical systems. |
-| **Governance Alignment** | Architecture maps to NIST AI RMF, OWASP LLM Top 10, and enterprise data classification standards. |
-| **Operational Ownership** | Full runbook, incident response, SLA/SLO model, and observability stack defined before go-live. |
-| **Auditability** | Every query, retrieval, model invocation, and output is logged to SIEM with retention controls. |
+| Pillar                | Design Intent                                                                                                    |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Mission alignment     | Connect the AI capability to a defined operational, workforce, risk, or customer outcome                         |
+| Zero-Trust access     | Authenticate and authorize every user, workload, retrieval request, model interaction, and administrative action |
+| Secure RAG            | Classify, approve, ingest, retrieve, and retain knowledge through controlled processes                           |
+| Network segmentation  | Separate presentation, application, retrieval, model, data, and management services                              |
+| Governance by design  | Translate AI policy and risk requirements into enforceable controls                                              |
+| Human accountability  | Require human approval for consequential decisions and higher-risk actions                                       |
+| Operational ownership | Define support, monitoring, escalation, service levels, incident response, and lifecycle responsibilities        |
+| Auditability          | Log access, retrieval, model, tool, administrative, and security events                                          |
+| Resilience            | Design failure handling, rollback, recovery, and continuity requirements before deployment                       |
+| Cost governance       | Estimate, monitor, allocate, and review the cost of AI infrastructure and model consumption                      |
+| Workforce readiness   | Prepare users, support teams, security teams, and leaders to operate the capability responsibly                  |
 
----
+## Zero-Trust AI Control Model
 
-## Governance Frameworks Referenced
+The architecture applies Zero-Trust principles across:
 
-- NIST AI Risk Management Framework (AI RMF 1.0)
-- NIST SP 800-53 Rev. 5
-- OWASP Top 10 for Large Language Model Applications
-- Zero-Trust Architecture (NIST SP 800-207)
-- CIS Controls v8
-- HIPAA Security Rule
-- ISO/IEC 42001
+1. **Identity** — Human and nonhuman identities are explicitly verified.
+2. **Devices and workloads** — Access depends on approved security posture and workload identity.
+3. **Data** — Classification and authorization determine what may be retrieved.
+4. **Networks** — Segmentation and deny-by-default rules restrict communication paths.
+5. **Models** — Model access is approved, monitored, and bounded by use case.
+6. **Tools and integrations** — Agent actions use scoped permissions and explicit authorization.
+7. **Outputs** — Responses are validated before they influence consequential activity.
+8. **Operations** — Administrative actions, exceptions, and incidents are logged and reviewed.
 
----
+## Repository Navigation
 
-## Status
+| Section                                                      | Primary Question                                                                        |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| [Executive Brief](01-executive-brief/)                       | Why should leaders consider this architecture?                                          |
+| [Reference Architecture](02-reference-architecture/)         | How are the components, trust boundaries, and decisions organized?                      |
+| [Security and Governance](03-security-governance/)           | What risks and controls govern the solution?                                            |
+| [Infrastructure as Code](04-infrastructure-as-code/)         | How will secure, repeatable deployment assets be developed and validated?               |
+| [RAG Knowledge Architecture](05-rag-knowledge-architecture/) | How are documents ingested, protected, retrieved, and governed?                         |
+| [Operations and Observability](06-operations-observability/) | How will the solution be monitored, supported, measured, and recovered?                 |
+| [Demo Lab](07-demo-lab/)                                     | How can the design be explored safely with synthetic examples?                          |
+| [Diagrams](08-diagrams/)                                     | How are the major architecture relationships visualized?                                |
+| [Portfolio Story](09-portfolio-story/)                       | How can the architecture be explained during interviews and professional conversations? |
+| [30-Day Build Plan](30-day-build-plan.md)                    | How was the portfolio development organized?                                            |
 
-| Section | Status |
-|---|---|
-| Executive Brief | ✅ Complete |
-| Reference Architecture | ✅ Complete |
-| Security Governance | ✅ Complete |
-| Infrastructure as Code | 🔄 Placeholder |
-| RAG Knowledge Architecture | ✅ Complete |
-| Operations & Observability | ✅ Complete |
-| Demo Lab | ✅ Complete |
-| Diagrams | ✅ Complete |
-| Portfolio Story | ✅ Complete |
+## Framework Alignment
 
----
+The repository references concepts and controls from:
 
-*All content is synthetic. No real employer names, proprietary systems, real IP addresses, or confidential data are included.*
+* NIST AI Risk Management Framework
+* NIST Cybersecurity Framework
+* NIST SP 800-53
+* NIST SP 800-207 Zero-Trust Architecture
+* OWASP guidance for large language model and generative AI applications
+* CIS Controls
+* HIPAA Security Rule concepts for regulated administrative environments
+* ISO/IEC 42001
+* Secure software-development and data-governance practices
+* Human-in-the-loop and responsible AI principles
+
+Framework references demonstrate design alignment. They do not represent certification, endorsement, legal advice, or a formal compliance determination.
+
+## Portfolio Status
+
+| Section                      | Status                                      |
+| ---------------------------- | ------------------------------------------- |
+| Executive brief              | Available                                   |
+| Reference architecture       | Available                                   |
+| Security and governance      | Available                                   |
+| Infrastructure as Code       | Roadmap established; implementation planned |
+| RAG knowledge architecture   | Available                                   |
+| Operations and observability | Available                                   |
+| Synthetic demo lab           | Available                                   |
+| Architecture diagrams        | Three Mermaid source diagrams available     |
+| Portfolio story              | Available                                   |
+| 30-day build plan            | Available                                   |
+
+## Development Roadmap
+
+Future development priorities include:
+
+* Azure Terraform reference modules
+* Local Docker Compose demonstration environment
+* Policy-as-Code examples
+* Infrastructure validation tests
+* Security-scanning workflow
+* Cost-estimation workflow
+* Deployment, verification, rollback, and teardown runbooks
+* Additional architecture diagrams
+* Controlled synthetic deployment exercises
+
+Items remain planned until their files, tests, and validation evidence are present in the repository.
+
+## Deployment and Privacy Safeguards
+
+Any future deployment assets should use synthetic data, fictional identities, nonproduction addresses, isolated accounts or subscriptions, approved secrets management, least-privilege access, and documented teardown procedures.
+
+Users are responsible for reviewing configuration, target environments, identity permissions, network exposure, cost, regulatory obligations, and organizational authorization before deploying any example.
+
+No public portfolio asset should contain employer, client, student, patient, production, or protected information.
+
+## Privacy and Independence Statement
+
+This portfolio is independently developed for architecture, education, professional development, and demonstration.
+
+It does not contain confidential employer information, proprietary client documentation, protected health information, student records, production credentials, real network addresses, internal architecture, or operational data from any organization.
+
+The views and materials presented here are those of the author and do not represent any employer, client, educational institution, technology provider, government agency, or certification body.
+
+## Author
+
+**James D. McClain, MBA**
+
+Enterprise AI | Secure Infrastructure | Cybersecurity Governance | Zero Trust | Servant Leadership | Workforce Transformation
+
+[View the complete GitHub portfolio](https://github.com/jdmc-services)
