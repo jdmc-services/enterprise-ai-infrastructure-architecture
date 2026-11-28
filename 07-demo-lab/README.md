@@ -5,6 +5,8 @@
 
 ---
 
+**Maturity:** Documentation exercise with synthetic sources, illustrative responses, and proposed test cases. No runnable RAG application, deployed assistant, or measured control-effectiveness results are supplied.
+
 ## Purpose
 
 This demo lab provides synthetic examples, sample prompts, test cases, and reference data that demonstrate how the Secure Enterprise RAG Assistant works in practice — without using any real enterprise data, systems, or configurations.
@@ -21,7 +23,6 @@ The demo lab is designed for:
 
 | File | Description |
 |---|---|
-| `sample-enterprise-rag-app.md` | Architecture walkthrough of a synthetic RAG app deployment |
 | `sample-prompts.md` | Example user queries and expected RAG responses |
 | `test-cases.md` | Test cases for security, quality, and access control validation |
 | `synthetic-data/fake-policy-doc.md` | Synthetic enterprise policy document for testing |
@@ -39,10 +40,10 @@ The demo lab is designed for:
 ## How to Use This Lab
 
 ### For Portfolio Review
-Read `sample-prompts.md` to see how the RAG assistant responds to realistic enterprise queries. Read `test-cases.md` to understand the security and quality validation approach.
+Read `sample-prompts.md` to inspect illustrative expected responses to fictional enterprise queries; these are not captured outputs from a running assistant. Read `test-cases.md` to understand the security and quality validation approach.
 
 ### For Architecture Conversations
-Reference `sample-enterprise-rag-app.md` as a concrete deployment example when discussing the architecture with technical evaluators.
+Read the [architecture overview](../02-reference-architecture/architecture-overview.md) when discussing design decisions. No runnable application or deployment walkthrough is supplied in this folder.
 
 ### For Security Discussions
 Reference `test-cases.md` — specifically the prompt injection and RBAC bypass test cases — when discussing the security posture of the AI system.

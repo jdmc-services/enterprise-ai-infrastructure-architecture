@@ -10,6 +10,31 @@ The repository connects executive strategy, Zero-Trust architecture, network seg
 
 > **Scope and integrity statement:** This is an independently developed reference architecture and educational portfolio. All examples are synthetic, generalized, or fictional. No confidential employer information, protected data, proprietary operational metrics, production credentials, real network addresses, or internal architecture from any organization is included.
 
+
+## Start here
+
+**Status:** Reference architecture and educational documentation. Deployment-ready infrastructure and validated production controls are not supplied.
+
+| Your goal | Starting point |
+|---|---|
+| Understand the business decision | [Executive summary](01-executive-brief/executive-summary.md) |
+| Inspect design reasoning | [Architecture decisions](02-reference-architecture/architecture-decision-records/) |
+| Explore the technical model | [Architecture overview](02-reference-architecture/architecture-overview.md) |
+| Practice with fictional material | [Demo lab](07-demo-lab/README.md) |
+
+No infrastructure deployment is required to read the documents.
+
+## Suggested portfolio exercise
+
+Select one architecture decision. Explain the business problem, two alternatives, and the tradeoff behind the selected approach. Identify identity and data boundaries and how you would verify them. Write a revised decision for a fictional organization with different constraints.
+
+**Deliverable:** An architecture decision record, trust-boundary explanation, and proposed verification plan. Identify your own contribution and distinguish design work from implementation and executed tests.
+
+## Reuse
+
+No repository-wide license file is currently present. Obtain appropriate permission before redistributing or commercially reusing materials; public access alone is not a reuse license.
+
+
 ## Portfolio Purpose
 
 Enterprise AI requires more than a model and user interface. A supportable implementation must address:
@@ -263,3 +288,14 @@ The views and materials presented here are those of the author and do not repres
 Enterprise AI | Secure Infrastructure | Cybersecurity Governance | Zero Trust | Servant Leadership | Workforce Transformation
 
 [View the complete GitHub portfolio](https://github.com/jdmc-services)
+
+## Continue Exploring
+
+Part of the [James D. McClain Technology & Learning Lab](https://github.com/jdmc-services): enterprise infrastructure, cybersecurity, responsible AI, and workforce development.
+
+- [GitHub Portfolio & Skill-Validation Guide](https://github.com/jdmc-services/open-technology-learning-lab/blob/main/guides/github-portfolio-guide.md)
+- [Professional networking and employment](https://www.linkedin.com/in/jdmcclain/)
+- [Commercial advisory: JDMC Services](https://jdmcservices.com)
+- [Nonprofit education and mentoring: EmpowerTechPathway](https://empowertechpathway.org)
+
+Commercial and nonprofit activities have separate scopes. Keep inquiries and public examples free of confidential or sensitive information.
