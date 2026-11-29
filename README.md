@@ -1,301 +1,479 @@
-# Enterprise AI Infrastructure Architecture
+# 🏗️ Enterprise AI Infrastructure Architecture
 
-### Designing Secure, Governed, Observable, and Supportable AI Infrastructure
+**Connect business needs, secure design, operational readiness, and practical learning.**
 
-This portfolio presents a vendor-aware but architecture-led reference model for deploying enterprise AI capabilities in regulated and mission-critical environments.
+An educational reference architecture for exploring how an enterprise
+AI knowledge assistant could be designed, governed, evaluated, and supported.
 
-The primary use case is a **Secure Enterprise Retrieval-Augmented Generation Assistant** that retrieves approved standards, policies, procedures, and knowledge resources through identity-aware access controls.
+The primary scenario is a **retrieval-augmented generation (RAG) assistant**
+that helps authorized users find and understand approved standards,
+policies, procedures, and operational knowledge.
 
-The repository connects executive strategy, Zero-Trust architecture, network segmentation, secure retrieval, AI governance, operational readiness, incident response, cost management, and workforce implementation.
+> 🧪 **Scope:** Reference architecture, educational documentation,
+> and synthetic exercises.
+>
+> This repository does not supply deployment-ready infrastructure,
+> validated production controls, or independently verified client outcomes.
+> Examples are fictional, synthetic, or generalized.
 
-> **Scope and integrity statement:** This is an independently developed reference architecture and educational portfolio. All examples are synthetic, generalized, or fictional. No confidential employer information, protected data, proprietary operational metrics, production credentials, real network addresses, or internal architecture from any organization is included.
+---
 
+## 🎯 What You Will Learn
 
-## Start here
+Explore the decisions behind a supportable AI capability:
 
-**Status:** Reference architecture and educational documentation. Deployment-ready infrastructure and validated production controls are not supplied.
+- Define the business problem and accountable owners.
+- Identify authoritative information sources and integration boundaries.
+- Design identity-aware access and permission-preserving retrieval.
+- Examine network segmentation and permitted communication paths.
+- Evaluate model, tool, and prompt-injection risks.
+- Plan monitoring, incident response, recovery, and cost controls.
+- Prepare users and support teams.
+- Explain architecture tradeoffs to technical and executive audiences.
+
+The focus is practical architecture reasoning:
+**what should be built, why, under which constraints,
+and how its behavior would be verified.**
+
+---
+
+## 🚀 Start Here
+
+No infrastructure deployment is required to read the documentation.
 
 | Your goal | Starting point |
 |---|---|
-| Understand the business decision | [Executive summary](01-executive-brief/executive-summary.md) |
-| Inspect design reasoning | [Architecture decisions](02-reference-architecture/architecture-decision-records/) |
-| Explore the technical model | [Architecture overview](02-reference-architecture/architecture-overview.md) |
-| Practice with fictional material | [Demo lab](07-demo-lab/README.md) |
+| Understand the business problem | [Executive Summary](01-executive-brief/executive-summary.md) |
+| Explore the proposed design | [Architecture Overview](02-reference-architecture/architecture-overview.md) |
+| Examine alternatives and tradeoffs | [Architecture Decision Records](02-reference-architecture/architecture-decision-records/) |
+| Practice with fictional material | [Demo Lab](07-demo-lab/README.md) |
+| Understand implementation boundaries | [Infrastructure-as-Code Roadmap](04-infrastructure-as-code/README.md) |
+| Review support responsibilities | [AI Operations Runbook](06-operations-observability/ai-ops-runbook.md) |
 
-No infrastructure deployment is required to read the documents.
+---
 
-## Suggested portfolio exercise
+## 👥 Who This Is For
 
-Select one architecture decision. Explain the business problem, two alternatives, and the tradeoff behind the selected approach. Identify identity and data boundaries and how you would verify them. Write a revised decision for a fictional organization with different constraints.
+| Audience | Practical value |
+|---|---|
+| **Technology leaders** | Connect architecture choices to operational needs, risk, investment, and accountability |
+| **Infrastructure and communications professionals** | Examine how AI depends on identity, networks, platforms, knowledge, and service ownership |
+| **Architects and practitioners** | Practice design decisions, integration planning, and verification |
+| **Security professionals** | Evaluate trust boundaries, access controls, threat scenarios, and response plans |
+| **Service-management teams** | Define support, escalation, service measures, and lifecycle responsibilities |
+| **Educators and learners** | Develop architecture reasoning through synthetic exercises and peer review |
 
-**Deliverable:** An architecture decision record, trust-boundary explanation, and proposed verification plan. Identify your own contribution and distinguish design work from implementation and executed tests.
+---
 
-## Reuse
+## 📘 Reference Scenario
 
-No repository-wide license file is currently present. Obtain appropriate permission before redistributing or commercially reusing materials; public access alone is not a reuse license.
+### Secure Enterprise Knowledge Assistant
 
+Authorized users ask questions about approved technical standards,
+policies, procedures, and support knowledge.
 
-## Portfolio Purpose
+The proposed workflow is:
 
-Enterprise AI requires more than a model and user interface. A supportable implementation must address:
+1. Authenticate the user.
+2. Determine the user's authorized information scope.
+3. Retrieve relevant material from approved sources.
+4. Supply permitted context to an approved model.
+5. Generate a response with source references.
+6. Escalate uncertainty or unsupported requests.
+7. Record appropriate operational and security events.
 
-* Business ownership
-* Identity and access
-* Data classification
-* Network segmentation
-* Secure retrieval
-* Model and tool controls
-* Prompt-injection risk
-* Logging and observability
-* Incident response
-* Service-level expectations
-* Cost governance
-* Workforce readiness
-* Human accountability
+**RAG can provide relevant context; it does not guarantee accurate,
+complete, current, or authorized responses.**
 
-This repository demonstrates how those responsibilities can be organized into one governed architecture.
+These properties require explicit controls and evaluation.
 
-## Reference Use Case
+### Intended Use
 
-### Secure Enterprise RAG Assistant for Architecture Standards
+The scenario supports knowledge discovery and human-reviewed assistance.
 
-Authorized users query a governed AI assistant to retrieve approved architecture standards, policies, procedures, and operational knowledge.
+It does not authorize autonomous production changes, access changes,
+clinical decisions, emergency-service actions, or other consequential
+activity.
 
-The reference design assumes:
+Any future action-taking capability requires a separate design,
+risk assessment, authorization model, and acceptance process.
 
-* Approved documents are classified before ingestion
-* Retrieval respects the requesting user’s permissions
-* Source systems remain authoritative
-* Vector storage is protected as sensitive derived data
-* Prompts and retrieved content are treated as potentially untrusted
-* Model and tool access is explicitly authorized
-* Consequential actions require human approval
-* Queries, retrieval events, model activity, and outputs are logged
-* Retention and deletion requirements are defined
-* Incident-response and rollback paths exist before deployment
+---
 
-## What This Portfolio Demonstrates
+## 🧭 Architecture Principles
 
-* Executive and business-case framing
-* Enterprise AI reference architecture
-* Zero-Trust AI access design
-* Hybrid-cloud connectivity considerations
-* Network segmentation for AI workloads
-* Architecture Decision Records
-* NIST AI RMF governance mapping
-* AI risk and control documentation
-* Secure RAG and knowledge architecture
-* Data-ingestion and retrieval-security patterns
-* Operations, observability, and service management
-* AI incident-response planning
-* Cost-management considerations
-* Synthetic demonstrations and test cases
-* Architecture diagrams
-* Interview and professional-positioning resources
-* Infrastructure-as-Code planning and security requirements
+### 1. Begin with the Mission
 
-## Current Implementation Boundary
+Define the operational need, intended users, expected benefit,
+and accountable owner before selecting products.
 
-This repository primarily documents architecture, governance, operations, and synthetic demonstration patterns.
+Compare AI with alternatives such as improved documentation,
+search, reporting, or conventional automation.
 
-The Infrastructure-as-Code section currently provides an implementation roadmap and control requirements. It does not yet contain deployment-ready Terraform modules, automated deployment pipelines, or validated container configurations.
+### 2. Preserve Authoritative Sources
 
-No component should be represented as production-ready until it has completed security review, automated validation, deployment testing, cost analysis, failure testing, rollback testing, and documentation verification.
+Approved business platforms remain the systems of record.
 
-## Target Audiences
+Generated responses must be distinguishable from approved policy,
+source documents, and accepted decisions.
 
-| Audience                             | Primary Value                                                                        |
-| ------------------------------------ | ------------------------------------------------------------------------------------ |
-| CIOs and technology executives       | Business alignment, governance, risk, cost, and implementation oversight             |
-| Enterprise infrastructure architects | Architecture patterns, connectivity, segmentation, and operational ownership         |
-| AI infrastructure architects         | Secure RAG, model access, retrieval, observability, and AI operations                |
-| Network and Zero-Trust architects    | Identity-aware access, segmentation, traffic control, and hybrid connectivity        |
-| Cybersecurity leaders                | Risk registers, threat controls, logging, incident response, and governance          |
-| Cloud and solutions architects       | Reference designs, decision records, service boundaries, and implementation planning |
-| Service-management leaders           | Ownership, service levels, support models, escalation, and lifecycle management      |
-| Educators and workforce leaders      | Applied architecture, governance, lab, and professional-development resources        |
+Provide source references and make uncertainty visible.
 
-## Repository Structure
+### 3. Apply Zero-Trust Principles
 
-```text
-enterprise-ai-infrastructure-architecture/
-├── README.md
-├── 30-day-build-plan.md
-├── 01-executive-brief/
-│   └── executive-summary.md
-├── 02-reference-architecture/
-│   ├── architecture-overview.md
-│   ├── hybrid-cloud-connectivity.md
-│   ├── logical-architecture.md
-│   ├── network-segmentation-model.md
-│   ├── zero-trust-ai-access-model.md
-│   └── architecture-decision-records/
-│       ├── ADR-001-rag-vs-fine-tuning.md
-│       ├── ADR-002-private-vs-public-llm.md
-│       ├── ADR-003-vector-database-selection.md
-│       └── ADR-004-ai-gateway-pattern.md
-├── 03-security-governance/
-│   ├── ai-risk-register.md
-│   ├── data-classification-policy.md
-│   ├── model-access-governance.md
-│   ├── nist-ai-rmf-mapping.md
-│   ├── owasp-llm-top-10-controls.md
-│   └── prompt-injection-control-plan.md
-├── 04-infrastructure-as-code/
-│   └── README.md
-├── 05-rag-knowledge-architecture/
-│   ├── document-ingestion-pipeline.md
-│   ├── rag-design-pattern.md
-│   ├── retrieval-security.md
-│   ├── sample-use-cases.md
-│   └── vector-database-model.md
-├── 06-operations-observability/
-│   ├── ai-ops-runbook.md
-│   ├── cost-management.md
-│   ├── incident-response-playbook.md
-│   ├── logging-monitoring-model.md
-│   └── sla-slo-model.md
-├── 07-demo-lab/
-│   ├── README.md
-│   ├── sample-prompts.md
-│   ├── test-cases.md
-│   └── synthetic-data/
-│       ├── fake-change-request.md
-│       ├── fake-network-standard.md
-│       └── fake-policy-doc.md
-├── 08-diagrams/
-│   ├── enterprise-ai-reference-architecture.mmd
-│   ├── sdwan-ai-edge-architecture.mmd
-│   └── zero-trust-ai-flow.mmd
-└── 09-portfolio-story/
-    ├── interview-talking-points.md
-    ├── linkedin-post.md
-    └── solution-architect-story.md
-```
+Explicitly evaluate identity, authorization, resource access,
+and permitted actions.
 
-## Architecture Pillars
+Document service identities and delegated user access.
+Apply least privilege and enforce controls outside the model.
 
-| Pillar                | Design Intent                                                                                                    |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Mission alignment     | Connect the AI capability to a defined operational, workforce, risk, or customer outcome                         |
-| Zero-Trust access     | Authenticate and authorize every user, workload, retrieval request, model interaction, and administrative action |
-| Secure RAG            | Classify, approve, ingest, retrieve, and retain knowledge through controlled processes                           |
-| Network segmentation  | Separate presentation, application, retrieval, model, data, and management services                              |
-| Governance by design  | Translate AI policy and risk requirements into enforceable controls                                              |
-| Human accountability  | Require human approval for consequential decisions and higher-risk actions                                       |
-| Operational ownership | Define support, monitoring, escalation, service levels, incident response, and lifecycle responsibilities        |
-| Auditability          | Log access, retrieval, model, tool, administrative, and security events                                          |
-| Resilience            | Design failure handling, rollback, recovery, and continuity requirements before deployment                       |
-| Cost governance       | Estimate, monitor, allocate, and review the cost of AI infrastructure and model consumption                      |
-| Workforce readiness   | Prepare users, support teams, security teams, and leaders to operate the capability responsibly                  |
+### 4. Preserve Permissions Throughout Retrieval
 
-## Zero-Trust AI Control Model
+Source permissions must remain effective through ingestion,
+indexing, retrieval, generation, caching, and conversation history.
 
-The architecture applies Zero-Trust principles across:
+Access must be checked at request time where required.
+A document being indexed does not authorize every user to retrieve it.
 
-1. **Identity** — Human and nonhuman identities are explicitly verified.
-2. **Devices and workloads** — Access depends on approved security posture and workload identity.
-3. **Data** — Classification and authorization determine what may be retrieved.
-4. **Networks** — Segmentation and deny-by-default rules restrict communication paths.
-5. **Models** — Model access is approved, monitored, and bounded by use case.
-6. **Tools and integrations** — Agent actions use scoped permissions and explicit authorization.
-7. **Outputs** — Responses are validated before they influence consequential activity.
-8. **Operations** — Administrative actions, exceptions, and incidents are logged and reviewed.
+### 5. Treat Content as Untrusted Input
 
-## Repository Navigation
+Documents, user prompts, retrieved passages, and tool responses
+may contain misleading or malicious instructions.
 
-| Section                                                      | Primary Question                                                                        |
-| ------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| [Executive Brief](01-executive-brief/)                       | Why should leaders consider this architecture?                                          |
-| [Reference Architecture](02-reference-architecture/)         | How are the components, trust boundaries, and decisions organized?                      |
-| [Security and Governance](03-security-governance/)           | What risks and controls govern the solution?                                            |
-| [Infrastructure as Code](04-infrastructure-as-code/)         | How will secure, repeatable deployment assets be developed and validated?               |
-| [RAG Knowledge Architecture](05-rag-knowledge-architecture/) | How are documents ingested, protected, retrieved, and governed?                         |
-| [Operations and Observability](06-operations-observability/) | How will the solution be monitored, supported, measured, and recovered?                 |
-| [Demo Lab](07-demo-lab/)                                     | How can the design be explored safely with synthetic examples?                          |
-| [Diagrams](08-diagrams/)                                     | How are the major architecture relationships visualized?                                |
-| [Portfolio Story](09-portfolio-story/)                       | How can the architecture be explained during interviews and professional conversations? |
-| [30-Day Build Plan](30-day-build-plan.md)                    | How was the portfolio development organized?                                            |
+Separate information from governing instructions.
+Do not rely on prompts alone to enforce security boundaries.
 
-## Framework Alignment
+### 6. Protect Derived Information
 
-The repository references concepts and controls from:
+Indexes, embeddings, metadata, caches, logs, and evaluation records
+may contain or expose sensitive information.
 
-* NIST AI Risk Management Framework
-* NIST Cybersecurity Framework
-* NIST SP 800-53
-* NIST SP 800-207 Zero-Trust Architecture
-* OWASP guidance for large language model and generative AI applications
-* CIS Controls
-* HIPAA Security Rule concepts for regulated administrative environments
-* ISO/IEC 42001
-* Secure software-development and data-governance practices
-* Human-in-the-loop and responsible AI principles
+Define access, retention, deletion, and recovery requirements
+for these artifacts.
 
-Framework references demonstrate design alignment. They do not represent certification, endorsement, legal advice, or a formal compliance determination.
+Embeddings should not be assumed anonymous or harmless.
 
-## Portfolio Status
+### 7. Maintain Human Accountability
 
-| Section                      | Status                                      |
-| ---------------------------- | ------------------------------------------- |
-| Executive brief              | Available                                   |
-| Reference architecture       | Available                                   |
-| Security and governance      | Available                                   |
-| Infrastructure as Code       | Roadmap established; implementation planned |
-| RAG knowledge architecture   | Available                                   |
-| Operations and observability | Available                                   |
-| Synthetic demo lab           | Available                                   |
-| Architecture diagrams        | Three Mermaid source diagrams available     |
-| Portfolio story              | Available                                   |
-| 30-day build plan            | Available                                   |
+Define which outputs require verification and who may approve actions.
 
-## Development Roadmap
+Reviewers need sufficient evidence, context, and authority.
+An approval button alone does not establish effective oversight.
 
-Future development priorities include:
+### 8. Design for Operation and Recovery
 
-* Azure Terraform reference modules
-* Local Docker Compose demonstration environment
-* Policy-as-Code examples
-* Infrastructure validation tests
-* Security-scanning workflow
-* Cost-estimation workflow
-* Deployment, verification, rollback, and teardown runbooks
-* Additional architecture diagrams
-* Controlled synthetic deployment exercises
+Establish support ownership, monitoring, escalation, safe failure,
+disablement, and recovery before deployment.
 
-Items remain planned until their files, tests, and validation evidence are present in the repository.
+Retain a usable manual alternative where the workflow requires one.
 
-## Deployment and Privacy Safeguards
+---
 
-Any future deployment assets should use synthetic data, fictional identities, nonproduction addresses, isolated accounts or subscriptions, approved secrets management, least-privilege access, and documented teardown procedures.
+## 🔗 Proposed Trust Boundaries
 
-Users are responsible for reviewing configuration, target environments, identity permissions, network exposure, cost, regulatory obligations, and organizational authorization before deploying any example.
+| Boundary | Design question | Proposed verification |
+|---|---|---|
+| **User to application** | Who is requesting access, and under what session conditions? | Authentication, session, and role tests |
+| **Application to retrieval** | Which sources and records may this user access? | Authorized and unauthorized retrieval tests |
+| **Ingestion to knowledge storage** | Is the material approved, current, classified, and traceable? | Provenance, permission, update, and deletion tests |
+| **Orchestration to model** | What information may be sent to the selected model service? | Data-flow review, endpoint restrictions, and handling review |
+| **Application to tools** | Which operations are permitted, with whose authority? | Server-side authorization and parameter-validation tests |
+| **Services to network resources** | Which connections are necessary? | Allowed-path and denied-path tests |
+| **Operations to logs** | What evidence is needed without unnecessary sensitive content? | Access, redaction, retention, and audit tests |
+| **Administrators to management services** | Who may change configuration or access? | Privileged-access and change-control tests |
 
-No public portfolio asset should contain employer, client, student, patient, production, or protected information.
+**These are design and test proposals, not evidence that controls
+have been implemented or passed.**
 
-## Privacy and Independence Statement
+---
 
-This portfolio is independently developed for architecture, education, professional development, and demonstration.
+## 📂 Repository Navigation
 
-It does not contain confidential employer information, proprietary client documentation, protected health information, student records, production credentials, real network addresses, internal architecture, or operational data from any organization.
+| Section | What it covers |
+|---|---|
+| [Executive Brief](01-executive-brief/) | Business problem, value, ownership, and investment considerations |
+| [Reference Architecture](02-reference-architecture/) | Components, connectivity, segmentation, and architecture decisions |
+| [Security & Governance](03-security-governance/) | Risk, classification, model access, and control planning |
+| [Infrastructure as Code](04-infrastructure-as-code/) | Implementation roadmap and security requirements |
+| [RAG Knowledge Architecture](05-rag-knowledge-architecture/) | Ingestion, retrieval, knowledge storage, and permissions |
+| [Operations & Observability](06-operations-observability/) | Monitoring, incidents, service levels, and costs |
+| [Demo Lab](07-demo-lab/) | Synthetic documents, prompts, and proposed test cases |
+| [Diagrams](08-diagrams/) | Visual explanations of architecture relationships |
+| [Portfolio Communication](09-portfolio-story/) | Resources for explaining design decisions and personal contributions |
+| [Development Plan](30-day-build-plan.md) | A proposed structure for organizing portfolio development |
 
-The views and materials presented here are those of the author and do not represent any employer, client, educational institution, technology provider, government agency, or certification body.
+The development plan is a learning aid, not a promise of production
+readiness within 30 days.
 
-## Author
+---
+
+## 🧩 Hands-On Architecture Exercise
+
+### Job Wanted
+
+Adapt one reference architecture decision to a fictional organization
+with different operating constraints.
+
+### Why
+
+Practice making and explaining decisions rather than copying
+a reference diagram.
+
+### Your Tasks
+
+1. Select an existing
+   [Architecture Decision Record](02-reference-architecture/architecture-decision-records/).
+2. Explain the problem and relevant constraints.
+3. Compare at least two reasonable alternatives.
+4. Identify identity, information, network, and operational boundaries.
+5. Select an approach and explain its tradeoffs.
+6. Propose verification tests and acceptance criteria.
+7. Obtain peer feedback and revise the decision.
+
+### Rules
+
+- Use independently created fictional information.
+- Distinguish assumptions from observations.
+- Identify your contribution and references.
+- Disclose relevant AI assistance.
+- Separate design proposals from implementations and executed tests.
+- Do not claim production experience based on completing this exercise.
+
+### What Done Looks Like
+
+Submit:
+
+- An architecture decision record.
+- A component or data-flow diagram.
+- A trust-boundary explanation.
+- A risk and control summary.
+- A verification plan with expected results.
+- Open questions and residual risks.
+- A short executive recommendation.
+
+> 💡 **Portfolio value:** Show how you evaluated alternatives,
+> selected a design, and determined what evidence would be needed.
+
+---
+
+## 🧪 Evaluation & Acceptance
+
+A reference design becomes credible through verification,
+not through diagrams alone.
+
+Suggested evaluation categories include:
+
+| Category | Example checks |
+|---|---|
+| **Response quality** | Source support, factual accuracy, uncertainty, and conflicting information |
+| **Authorization** | Restricted documents, revoked access, shared caches, and conversation history |
+| **Prompt injection** | Malicious instructions in documents, prompts, and tool responses |
+| **Information lifecycle** | Document updates, permission changes, deletion, and index refresh |
+| **Integration behavior** | Unavailable services, timeouts, invalid responses, and safe retries |
+| **Resilience** | Dependency failure, disablement, recovery, and manual fallback |
+| **Cost and performance** | Latency, consumption limits, concurrency, and abnormal usage |
+| **Operational handoff** | Support procedures, escalation, documentation, and staff demonstrations |
+
+For every executed test, record:
+
+- Test conditions and environment.
+- Expected and observed results.
+- Evidence and reviewer.
+- Defects and corrective actions.
+- Retest status.
+
+Do not describe a proposed test as completed or a control as effective
+without supporting evidence.
+
+---
+
+## 📊 Operational Value & Cost
+
+Define a baseline before making improvement claims.
+
+Possible measures include:
+
+- Time required to find approved information.
+- Answer quality and source support.
+- Rework, repeat contacts, and escalation quality.
+- Staff adoption and support effort.
+- Service availability and response latency.
+- Security exceptions and information-handling failures.
+- Cost per completed task.
+
+Include implementation, licensing, model consumption, storage,
+monitoring, human review, support, and maintenance costs.
+
+Distinguish modeled benefits from measured outcomes.
+Time released for other work is not automatically a cash saving.
+
+---
+
+## 🎓 Workforce Readiness & Knowledge Transfer
+
+Prepare users, support staff, administrators, and leaders
+for their specific responsibilities.
+
+Learning activities should include:
+
+- Understanding the system's purpose and limits.
+- Checking source references and recognizing uncertainty.
+- Reporting incorrect or unsafe behavior.
+- Following approval and escalation procedures.
+- Using manual alternatives when necessary.
+- Operating and troubleshooting approved components.
+- Maintaining documentation and ownership.
+
+A useful handoff includes an internal staff member successfully
+performing an agreed task using the reviewed runbook.
+
+---
+
+## 🚧 Implementation Status
+
+This repository primarily contains architecture and educational material.
+
+The Infrastructure-as-Code section describes a roadmap and requirements.
+Deployment-ready modules, pipelines, and container configurations
+must not be assumed present.
+
+The existence of a diagram, template, or test-case document
+does not demonstrate a running service.
+
+### Proposed Future Work
+
+Subject to scope, capacity, and validation:
+
+- Isolated synthetic deployment examples.
+- Infrastructure-as-Code reference assets.
+- Automated configuration and security checks.
+- Policy-as-Code examples.
+- Cost estimation and consumption controls.
+- Deployment, verification, recovery, and teardown procedures.
+
+Items remain planned until implementation files and appropriate
+validation evidence are available.
+
+Product-specific examples, if added, must clearly identify their
+dependencies, versions, costs, limitations, and support boundaries.
+
+---
+
+## 🔐 Privacy & Deployment Boundaries
+
+Do not contribute:
+
+- Employer or client information.
+- Patient, student, customer, or personnel records.
+- Real operational inventories or confidential metrics.
+- Internal diagrams, addresses, or configuration exports.
+- Credentials, tokens, private keys, or confidential agreements.
+- Identifiable incident records or proprietary vendor deliverables.
+
+Future labs should use fictional identities, synthetic documents,
+isolated nonproduction environments, approved secrets management,
+least-privilege access, cost limits, and documented teardown.
+
+Before running any deployment example, review:
+
+1. Organizational authorization.
+2. Target account, subscription, and environment.
+3. Identity permissions and secrets handling.
+4. Network exposure and external data flows.
+5. Product terms, licensing, and costs.
+6. Monitoring, recovery, and deletion procedures.
+
+Public availability does not make an example safe for production.
+
+---
+
+## 📚 Framework References
+
+The repository discusses concepts associated with AI risk management,
+cybersecurity governance, Zero-Trust architecture, secure development,
+and operational resilience.
+
+Supporting documents may reference NIST, OWASP, CIS, ISO/IEC,
+or applicable privacy and security requirements.
+
+For each assessment or implementation:
+
+- Identify the source and edition used.
+- Explain the specific requirement or concept being applied.
+- Distinguish conceptual mapping from implemented controls.
+- Review source updates and organizational applicability.
+- Retain appropriate review and test evidence.
+
+Framework references do not establish complete coverage, certification,
+endorsement, legal compliance, or security effectiveness.
+
+Healthcare-administrative examples do not authorize clinical use
+or patient-care decisions.
+
+---
+
+## 🛠️ Repository Maintenance
+
+Maintainers should:
+
+- Verify links and file descriptions.
+- Review technical assumptions and reference dates.
+- Keep maturity statements consistent with actual implementation.
+- Separate planned work from completed work.
+- Review examples for confidential or sensitive information.
+- Record validation methods, results, and limitations.
+
+This README revision does not validate the underlying architecture,
+implement missing controls, or update linked documents automatically.
+
+---
+
+## ♻️ Reuse & Permissions
+
+The supplied repository description states that no repository-wide
+license file is currently present.
+
+Before copying, adapting, redistributing, or commercially reusing
+materials, confirm the applicable permissions.
+
+Public access alone is not a general reuse license.
+Third-party materials remain subject to their own terms.
+
+If a repository license is added later, update this section to match
+its actual scope and requirements.
+
+---
+
+## 👤 About the Author
 
 **James D. McClain, MBA**
 
-Enterprise AI | Secure Infrastructure | Cybersecurity Governance | Zero Trust | Servant Leadership | Workforce Transformation
+My professional focus connects enterprise infrastructure and
+communications, service operations, cybersecurity governance,
+practical AI adoption, and technology education.
 
-[View the complete GitHub portfolio](https://github.com/jdmc-services)
+This portfolio demonstrates architecture reasoning and learning methods.
+It does not independently establish production implementation experience
+for every technology or pattern discussed.
 
-## Continue Exploring
+The materials do not represent an employer, client, educational institution,
+technology provider, or certification body.
 
-Part of the [James D. McClain Technology & Learning Lab](https://github.com/jdmc-services): enterprise infrastructure, cybersecurity, responsible AI, and workforce development.
+---
 
-- [GitHub Portfolio & Skill-Validation Guide](https://github.com/jdmc-services/open-technology-learning-lab/blob/main/guides/github-portfolio-guide.md)
-- [Professional networking and employment](https://www.linkedin.com/in/jdmcclain/)
-- [Commercial advisory: JDMC Services](https://jdmcservices.com)
-- [Nonprofit education and mentoring: EmpowerTechPathway](https://empowertechpathway.org)
+## 🌐 Continue Learning & Connect
 
-Commercial and nonprofit activities have separate scopes. Keep inquiries and public examples free of confidential or sensitive information.
+Part of the
+[James D. McClain Technology & Learning Lab](https://github.com/jdmc-services):
+enterprise infrastructure, communications, cybersecurity, practical AI,
+and workforce development.
+
+- 📚 [Open Technology Learning Lab](https://github.com/jdmc-services/open-technology-learning-lab)
+- 🧰 [GitHub Portfolio & Skill-Validation Guide](https://github.com/jdmc-services/open-technology-learning-lab/blob/main/guides/github-portfolio-guide.md)
+- 🤝 [Connect on LinkedIn](https://www.linkedin.com/in/jdmcclain/)
+
+For professional opportunities, workshops, mentoring,
+or educational collaboration, connect through LinkedIn.
+
+Keep public contributions and inquiries free of confidential
+or sensitive information.
