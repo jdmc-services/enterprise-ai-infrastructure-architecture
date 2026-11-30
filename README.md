@@ -1,54 +1,145 @@
 # 🏗️ Enterprise AI Infrastructure Architecture
 
-**Connect business needs, secure design, operational readiness, and practical learning.**
+**Design for access, reliability, accountability, and support.**
 
-An educational reference architecture for exploring how an enterprise
-AI knowledge assistant could be designed, governed, evaluated, and supported.
+Explore how an enterprise AI knowledge assistant could retrieve approved
+information while respecting user permissions and operational boundaries.
 
-The primary scenario is a **retrieval-augmented generation (RAG) assistant**
-that helps authorized users find and understand approved standards,
-policies, procedures, and operational knowledge.
+Practice architecture decisions involving identity, networks,
+retrieval, security, monitoring, cost, and workforce readiness.
 
-> 🧪 **Scope:** Reference architecture, educational documentation,
-> and synthetic exercises.
->
-> This repository does not supply deployment-ready infrastructure,
-> validated production controls, or independently verified client outcomes.
-> Examples are fictional, synthetic, or generalized.
+> 🧪 **Educational reference:** Documentation and synthetic exercises.
+> Deployment-ready infrastructure, validated production controls,
+> and independently verified client outcomes are not supplied.
+
+---
+
+## ⚡ Try It: Which Retrieval Design Would You Choose?
+
+**Time:** 5–10 minutes  
+**Prerequisites:** None; key terms are explained below  
+**Your output:** A short architecture recommendation
+
+### The Fictional Scenario
+
+A fictional organization wants an AI assistant to answer questions
+from technical standards and support procedures.
+
+Some documents are available to all employees.
+Others are restricted to specific support teams.
+
+Two designs are proposed:
+
+| Design | Proposed approach |
+|---|---|
+| **A — Broad retrieval** | A shared service identity retrieves from all indexed documents. The model is instructed not to reveal restricted information. |
+| **B — Permission-aware retrieval** | The application verifies the user and enforces that user's document permissions before information reaches the model. |
+
+Both designs can generate answers with source links.
+
+**Retrieval** means finding information to supply to the model.
+A **service identity** is an account used by software to access resources.
+
+### Your Task
+
+Write four short answers:
+
+1. **Decision:** Which design would you select, and why?
+2. **Risk:** What could fail even with your selected design?
+3. **Verification:** What two tests would you require?
+4. **Tradeoff:** What additional complexity does your choice introduce?
+
+A source link does not prove that the user was authorized
+to receive the information.
+
+### What Done Looks Like
+
+Your recommendation:
+
+- Explains where authorization is enforced.
+- Identifies at least one remaining exposure path.
+- Describes expected results for an allowed and a denied request.
+- Addresses permission changes or access revocation.
+- Distinguishes a proposed design from a tested implementation.
+
+<details>
+<summary>🔎 Compare your reasoning with an example recommendation</summary>
+
+### Example: Select Design B, Subject to Verification
+
+**Recommendation:** Select permission-aware retrieval.
+
+**Reason:** Authorization must be enforced by the application
+and data-access controls. A model instruction alone should not decide
+whether restricted information may be disclosed.
+
+**Remaining risks:**
+
+- Permissions become stale in the index.
+- Shared caches expose another user's response.
+- Source titles or citations reveal restricted information.
+- Conversation history retains information after access changes.
+- An overprivileged service identity bypasses intended restrictions.
+
+**Two representative tests:**
+
+1. An authorized fictional user retrieves permitted information,
+   with a source reference supporting the response.
+2. An unauthorized fictional user cannot retrieve the restricted content,
+   including through summaries, citations, or cached responses.
+
+Also test access revocation and document updates.
+
+**Tradeoff:** Permission-aware retrieval requires identity integration,
+permission synchronization, appropriate indexing, and additional testing.
+
+These requirements add complexity, but they address the actual
+authorization boundary.
+
+**Conclusion:** Design B is the stronger proposal.
+It is not accepted for production until the required controls
+and operational behavior are verified.
+
+</details>
+
+### Continue Learning
+
+Review the
+[Architecture Overview](02-reference-architecture/architecture-overview.md)
+and [Retrieval Security](05-rag-knowledge-architecture/retrieval-security.md).
+
+Then complete the extended architecture exercise below.
 
 ---
 
 ## 🎯 What You Will Learn
 
-Explore the decisions behind a supportable AI capability:
-
 - Define the business problem and accountable owners.
-- Identify authoritative information sources and integration boundaries.
+- Identify authoritative sources and integration boundaries.
 - Design identity-aware access and permission-preserving retrieval.
-- Examine network segmentation and permitted communication paths.
+- Examine segmentation and permitted communication paths.
 - Evaluate model, tool, and prompt-injection risks.
-- Plan monitoring, incident response, recovery, and cost controls.
-- Prepare users and support teams.
-- Explain architecture tradeoffs to technical and executive audiences.
+- Plan monitoring, incidents, recovery, and costs.
+- Prepare users and support staff.
+- Explain technical tradeoffs to executive audiences.
 
-The focus is practical architecture reasoning:
-**what should be built, why, under which constraints,
-and how its behavior would be verified.**
+**The emphasis is what should be built, why, under which constraints,
+and how it would be verified.**
 
 ---
 
-## 🚀 Start Here
+## 🗺️ Explore the Reference Material
 
-No infrastructure deployment is required to read the documentation.
+No deployment is required to read the documentation.
 
 | Your goal | Starting point |
 |---|---|
 | Understand the business problem | [Executive Summary](01-executive-brief/executive-summary.md) |
-| Explore the proposed design | [Architecture Overview](02-reference-architecture/architecture-overview.md) |
-| Examine alternatives and tradeoffs | [Architecture Decision Records](02-reference-architecture/architecture-decision-records/) |
+| Explore the design | [Architecture Overview](02-reference-architecture/architecture-overview.md) |
+| Examine tradeoffs | [Architecture Decision Records](02-reference-architecture/architecture-decision-records/) |
 | Practice with fictional material | [Demo Lab](07-demo-lab/README.md) |
 | Understand implementation boundaries | [Infrastructure-as-Code Roadmap](04-infrastructure-as-code/README.md) |
-| Review support responsibilities | [AI Operations Runbook](06-operations-observability/ai-ops-runbook.md) |
+| Examine operational support | [AI Operations Runbook](06-operations-observability/ai-ops-runbook.md) |
 
 ---
 
@@ -56,116 +147,112 @@ No infrastructure deployment is required to read the documentation.
 
 | Audience | Practical value |
 |---|---|
-| **Technology leaders** | Connect architecture choices to operational needs, risk, investment, and accountability |
-| **Infrastructure and communications professionals** | Examine how AI depends on identity, networks, platforms, knowledge, and service ownership |
-| **Architects and practitioners** | Practice design decisions, integration planning, and verification |
-| **Security professionals** | Evaluate trust boundaries, access controls, threat scenarios, and response plans |
-| **Service-management teams** | Define support, escalation, service measures, and lifecycle responsibilities |
-| **Educators and learners** | Develop architecture reasoning through synthetic exercises and peer review |
+| **Technology leaders** | Connect design choices to needs, risk, investment, and accountability |
+| **Infrastructure and communications professionals** | Examine identity, networks, platforms, knowledge, and service dependencies |
+| **Architects and practitioners** | Practice decisions, integration planning, and verification |
+| **Security professionals** | Evaluate trust boundaries, threats, controls, and response plans |
+| **Service-management teams** | Define support, escalation, measures, and lifecycle ownership |
+| **Educators and learners** | Develop reasoning through synthetic exercises and peer review |
 
 ---
 
 ## 📘 Reference Scenario
 
-### Secure Enterprise Knowledge Assistant
+### Enterprise Knowledge Assistant
 
-Authorized users ask questions about approved technical standards,
-policies, procedures, and support knowledge.
+The primary scenario uses **retrieval-augmented generation (RAG)**:
+retrieving relevant information and supplying it as context
+to a generative model.
 
-The proposed workflow is:
+Authorized users ask about approved standards, policies,
+procedures, and support knowledge.
+
+### Proposed Workflow
 
 1. Authenticate the user.
 2. Determine the user's authorized information scope.
-3. Retrieve relevant material from approved sources.
-4. Supply permitted context to an approved model.
-5. Generate a response with source references.
-6. Escalate uncertainty or unsupported requests.
-7. Record appropriate operational and security events.
+3. Retrieve permitted material.
+4. Supply appropriate context to an approved model.
+5. Generate a response with supporting references.
+6. Indicate uncertainty or escalate unsupported requests.
+7. Record necessary operational and security events.
 
-**RAG can provide relevant context; it does not guarantee accurate,
-complete, current, or authorized responses.**
+RAG does not guarantee accurate, complete, current,
+or authorized responses. These properties require controls and evaluation.
 
-These properties require explicit controls and evaluation.
-
-### Intended Use
+### Intended Boundary
 
 The scenario supports knowledge discovery and human-reviewed assistance.
 
-It does not authorize autonomous production changes, access changes,
-clinical decisions, emergency-service actions, or other consequential
-activity.
+It does not authorize production changes, access changes,
+clinical decisions, emergency-service actions, or other
+consequential activity.
 
-Any future action-taking capability requires a separate design,
-risk assessment, authorization model, and acceptance process.
+Action-taking capabilities require separate design,
+risk assessment, authorization, and acceptance.
 
 ---
 
 ## 🧭 Architecture Principles
 
-### 1. Begin with the Mission
+### Begin with the Mission
 
-Define the operational need, intended users, expected benefit,
-and accountable owner before selecting products.
+Define users, outcomes, constraints, and ownership before selecting products.
 
-Compare AI with alternatives such as improved documentation,
-search, reporting, or conventional automation.
+Compare AI with improved documentation, search, reporting,
+and conventional automation.
 
-### 2. Preserve Authoritative Sources
+### Preserve Authoritative Sources
 
 Approved business platforms remain the systems of record.
 
-Generated responses must be distinguishable from approved policy,
-source documents, and accepted decisions.
+Distinguish generated responses from approved policy and accepted decisions.
+Provide sources and make uncertainty visible.
 
-Provide source references and make uncertainty visible.
+### Apply Zero Trust
 
-### 3. Apply Zero-Trust Principles
+Evaluate identity, authorization, resource access, and permitted actions.
 
-Explicitly evaluate identity, authorization, resource access,
-and permitted actions.
-
-Document service identities and delegated user access.
+Document workload identities and delegated user access.
 Apply least privilege and enforce controls outside the model.
 
-### 4. Preserve Permissions Throughout Retrieval
+### Preserve Permissions Throughout Retrieval
 
-Source permissions must remain effective through ingestion,
-indexing, retrieval, generation, caching, and conversation history.
+Protect information across ingestion, indexing, retrieval,
+generation, caching, and conversation history.
 
-Access must be checked at request time where required.
-A document being indexed does not authorize every user to retrieve it.
+Recheck access where necessary.
+Indexing a document does not authorize every user to retrieve it.
 
-### 5. Treat Content as Untrusted Input
+### Treat Content as Untrusted
 
-Documents, user prompts, retrieved passages, and tool responses
+Documents, prompts, retrieved passages, and tool responses
 may contain misleading or malicious instructions.
 
 Separate information from governing instructions.
-Do not rely on prompts alone to enforce security boundaries.
+Prompt wording alone does not enforce security boundaries.
 
-### 6. Protect Derived Information
+### Protect Derived Information
 
 Indexes, embeddings, metadata, caches, logs, and evaluation records
 may contain or expose sensitive information.
 
-Define access, retention, deletion, and recovery requirements
-for these artifacts.
+Define access, retention, deletion, and recovery requirements.
+Do not assume embeddings are anonymous.
 
-Embeddings should not be assumed anonymous or harmless.
+### Maintain Human Accountability
 
-### 7. Maintain Human Accountability
-
-Define which outputs require verification and who may approve actions.
+Define verification and approval responsibilities.
 
 Reviewers need sufficient evidence, context, and authority.
-An approval button alone does not establish effective oversight.
+An approval button alone does not establish meaningful oversight.
 
-### 8. Design for Operation and Recovery
+### Design for Operation and Recovery
 
-Establish support ownership, monitoring, escalation, safe failure,
+Establish support, monitoring, escalation, safe failure,
 disablement, and recovery before deployment.
 
-Retain a usable manual alternative where the workflow requires one.
+Retain a usable manual alternative where required.
 
 ---
 
@@ -173,71 +260,65 @@ Retain a usable manual alternative where the workflow requires one.
 
 | Boundary | Design question | Proposed verification |
 |---|---|---|
-| **User to application** | Who is requesting access, and under what session conditions? | Authentication, session, and role tests |
-| **Application to retrieval** | Which sources and records may this user access? | Authorized and unauthorized retrieval tests |
-| **Ingestion to knowledge storage** | Is the material approved, current, classified, and traceable? | Provenance, permission, update, and deletion tests |
-| **Orchestration to model** | What information may be sent to the selected model service? | Data-flow review, endpoint restrictions, and handling review |
-| **Application to tools** | Which operations are permitted, with whose authority? | Server-side authorization and parameter-validation tests |
-| **Services to network resources** | Which connections are necessary? | Allowed-path and denied-path tests |
-| **Operations to logs** | What evidence is needed without unnecessary sensitive content? | Access, redaction, retention, and audit tests |
-| **Administrators to management services** | Who may change configuration or access? | Privileged-access and change-control tests |
+| **User → application** | Who is requesting access? | Authentication, session, and role tests |
+| **Application → retrieval** | Which information may this user receive? | Allowed and denied retrieval tests |
+| **Ingestion → storage** | Is content approved, classified, current, and traceable? | Provenance, update, permission, and deletion tests |
+| **Orchestration → model** | What information may reach the model service? | Data-flow, endpoint, and handling review |
+| **Application → tools** | Which operations are permitted? | Server-side authorization and parameter tests |
+| **Services → network** | Which connections are necessary? | Allowed-path and blocked-path tests |
+| **Operations → logs** | What evidence is necessary and appropriate? | Access, redaction, retention, and audit tests |
+| **Administrators → management** | Who may alter access or configuration? | Privileged-access and change-control tests |
 
-**These are design and test proposals, not evidence that controls
-have been implemented or passed.**
+These are design and verification proposals,
+not evidence of implemented or effective controls.
 
 ---
 
 ## 📂 Repository Navigation
 
-| Section | What it covers |
+| Section | Focus |
 |---|---|
-| [Executive Brief](01-executive-brief/) | Business problem, value, ownership, and investment considerations |
-| [Reference Architecture](02-reference-architecture/) | Components, connectivity, segmentation, and architecture decisions |
-| [Security & Governance](03-security-governance/) | Risk, classification, model access, and control planning |
-| [Infrastructure as Code](04-infrastructure-as-code/) | Implementation roadmap and security requirements |
-| [RAG Knowledge Architecture](05-rag-knowledge-architecture/) | Ingestion, retrieval, knowledge storage, and permissions |
+| [Executive Brief](01-executive-brief/) | Business problem, ownership, value, and investment |
+| [Reference Architecture](02-reference-architecture/) | Components, connectivity, segmentation, and decisions |
+| [Security & Governance](03-security-governance/) | Risk, classification, access, and control planning |
+| [Infrastructure as Code](04-infrastructure-as-code/) | Implementation roadmap and requirements |
+| [RAG Knowledge Architecture](05-rag-knowledge-architecture/) | Ingestion, retrieval, storage, and permissions |
 | [Operations & Observability](06-operations-observability/) | Monitoring, incidents, service levels, and costs |
-| [Demo Lab](07-demo-lab/) | Synthetic documents, prompts, and proposed test cases |
-| [Diagrams](08-diagrams/) | Visual explanations of architecture relationships |
-| [Portfolio Communication](09-portfolio-story/) | Resources for explaining design decisions and personal contributions |
-| [Development Plan](30-day-build-plan.md) | A proposed structure for organizing portfolio development |
+| [Demo Lab](07-demo-lab/) | Synthetic documents, prompts, and test cases |
+| [Diagrams](08-diagrams/) | Architecture relationships |
+| [Portfolio Communication](09-portfolio-story/) | Explaining decisions and personal contributions |
+| [Development Plan](30-day-build-plan.md) | Organizing portfolio development |
 
-The development plan is a learning aid, not a promise of production
-readiness within 30 days.
+The development plan is a learning aid,
+not a promise of production readiness within 30 days.
 
 ---
 
-## 🧩 Hands-On Architecture Exercise
+## 🧩 Extended Architecture Exercise
 
-### Job Wanted
+### Assignment
 
-Adapt one reference architecture decision to a fictional organization
-with different operating constraints.
+Adapt one reference decision to a fictional organization
+with different constraints.
 
-### Why
+### Tasks
 
-Practice making and explaining decisions rather than copying
-a reference diagram.
-
-### Your Tasks
-
-1. Select an existing
+1. Select an
    [Architecture Decision Record](02-reference-architecture/architecture-decision-records/).
-2. Explain the problem and relevant constraints.
+2. Explain the problem and constraints.
 3. Compare at least two reasonable alternatives.
 4. Identify identity, information, network, and operational boundaries.
-5. Select an approach and explain its tradeoffs.
-6. Propose verification tests and acceptance criteria.
+5. Select an approach and explain tradeoffs.
+6. Define verification tests and acceptance criteria.
 7. Obtain peer feedback and revise the decision.
 
 ### Rules
 
 - Use independently created fictional information.
-- Distinguish assumptions from observations.
-- Identify your contribution and references.
-- Disclose relevant AI assistance.
-- Separate design proposals from implementations and executed tests.
-- Do not claim production experience based on completing this exercise.
+- Separate assumptions from observations.
+- Identify your contribution, references, and relevant AI assistance.
+- Distinguish designs, implementations, and executed tests.
+- Do not claim production experience from completing the exercise.
 
 ### What Done Looks Like
 
@@ -251,81 +332,70 @@ Submit:
 - Open questions and residual risks.
 - A short executive recommendation.
 
-> 💡 **Portfolio value:** Show how you evaluated alternatives,
-> selected a design, and determined what evidence would be needed.
+> 💡 Show how you evaluated alternatives and determined
+> what evidence would be needed.
 
 ---
 
 ## 🧪 Evaluation & Acceptance
 
-A reference design becomes credible through verification,
-not through diagrams alone.
-
-Suggested evaluation categories include:
-
 | Category | Example checks |
 |---|---|
-| **Response quality** | Source support, factual accuracy, uncertainty, and conflicting information |
-| **Authorization** | Restricted documents, revoked access, shared caches, and conversation history |
-| **Prompt injection** | Malicious instructions in documents, prompts, and tool responses |
-| **Information lifecycle** | Document updates, permission changes, deletion, and index refresh |
-| **Integration behavior** | Unavailable services, timeouts, invalid responses, and safe retries |
+| **Response quality** | Accuracy, source support, uncertainty, and conflicting information |
+| **Authorization** | Restricted content, revoked access, caches, and history |
+| **Prompt injection** | Malicious instructions in documents and tool responses |
+| **Information lifecycle** | Updates, deletion, permissions, and index refresh |
+| **Integration** | Timeouts, unavailable services, invalid responses, and safe retries |
 | **Resilience** | Dependency failure, disablement, recovery, and manual fallback |
-| **Cost and performance** | Latency, consumption limits, concurrency, and abnormal usage |
-| **Operational handoff** | Support procedures, escalation, documentation, and staff demonstrations |
+| **Cost and performance** | Latency, limits, concurrency, and abnormal usage |
+| **Support handoff** | Runbooks, escalation, ownership, and staff demonstrations |
 
-For every executed test, record:
+For executed tests, record conditions, expected and observed results,
+evidence, reviewers, defects, corrective actions, and retest status.
 
-- Test conditions and environment.
-- Expected and observed results.
-- Evidence and reviewer.
-- Defects and corrective actions.
-- Retest status.
-
-Do not describe a proposed test as completed or a control as effective
-without supporting evidence.
+Do not describe proposed tests as completed.
+Bounded test success does not guarantee future behavior.
 
 ---
 
 ## 📊 Operational Value & Cost
 
-Define a baseline before making improvement claims.
+Establish a baseline before claiming improvement.
 
 Possible measures include:
 
-- Time required to find approved information.
-- Answer quality and source support.
+- Time to find approved information.
+- Accuracy and source support.
 - Rework, repeat contacts, and escalation quality.
-- Staff adoption and support effort.
-- Service availability and response latency.
-- Security exceptions and information-handling failures.
+- Appropriate adoption and support effort.
+- Availability and response latency.
+- Access violations and handling failures.
 - Cost per completed task.
 
-Include implementation, licensing, model consumption, storage,
-monitoring, human review, support, and maintenance costs.
+Include implementation, licensing, consumption, storage,
+monitoring, human review, support, and maintenance.
 
-Distinguish modeled benefits from measured outcomes.
-Time released for other work is not automatically a cash saving.
+Distinguish forecasts from observations.
+Time released for other work is not automatically cash savings.
 
 ---
 
-## 🎓 Workforce Readiness & Knowledge Transfer
+## 🎓 Workforce Readiness
 
 Prepare users, support staff, administrators, and leaders
-for their specific responsibilities.
+for their responsibilities.
 
-Learning activities should include:
+Include:
 
-- Understanding the system's purpose and limits.
-- Checking source references and recognizing uncertainty.
-- Reporting incorrect or unsafe behavior.
-- Following approval and escalation procedures.
-- Using manual alternatives when necessary.
-- Operating and troubleshooting approved components.
-- Maintaining documentation and ownership.
+- Purpose, limitations, and prohibited uses.
+- Source checking and uncertainty recognition.
+- Error reporting and escalation.
+- Approval requirements.
+- Manual alternatives.
+- Operation, troubleshooting, and documentation.
 
-A useful handoff includes an internal staff member successfully
-performing an agreed task using the reviewed runbook.
+Before handoff, have an authorized staff member perform
+an agreed task using the reviewed runbook.
 
 ---
 
@@ -334,28 +404,26 @@ performing an agreed task using the reviewed runbook.
 This repository primarily contains architecture and educational material.
 
 The Infrastructure-as-Code section describes a roadmap and requirements.
-Deployment-ready modules, pipelines, and container configurations
-must not be assumed present.
+Do not assume deployment-ready modules, pipelines,
+or container configurations are supplied.
 
-The existence of a diagram, template, or test-case document
-does not demonstrate a running service.
+A diagram or test-case document does not demonstrate a running service.
 
-### Proposed Future Work
+### Potential Future Work
 
 Subject to scope, capacity, and validation:
 
-- Isolated synthetic deployment examples.
-- Infrastructure-as-Code reference assets.
+- Isolated synthetic deployments.
+- Infrastructure-as-Code examples.
 - Automated configuration and security checks.
 - Policy-as-Code examples.
 - Cost estimation and consumption controls.
 - Deployment, verification, recovery, and teardown procedures.
 
-Items remain planned until implementation files and appropriate
-validation evidence are available.
+Items remain planned until implementation and appropriate evidence exist.
 
-Product-specific examples, if added, must clearly identify their
-dependencies, versions, costs, limitations, and support boundaries.
+Product-specific examples should identify versions, dependencies,
+licensing, costs, limitations, and support boundaries.
 
 ---
 
@@ -363,49 +431,41 @@ dependencies, versions, costs, limitations, and support boundaries.
 
 Do not contribute:
 
-- Employer or client information.
+- Confidential employer or client information.
 - Patient, student, customer, or personnel records.
-- Real operational inventories or confidential metrics.
-- Internal diagrams, addresses, or configuration exports.
+- Real operational inventories or proprietary metrics.
+- Internal diagrams, addresses, or configurations.
 - Credentials, tokens, private keys, or confidential agreements.
-- Identifiable incident records or proprietary vendor deliverables.
+- Identifiable incidents or restricted vendor materials.
 
 Future labs should use fictional identities, synthetic documents,
-isolated nonproduction environments, approved secrets management,
-least-privilege access, cost limits, and documented teardown.
+isolated environments, approved credential management,
+least privilege, cost limits, and teardown procedures.
 
-Before running any deployment example, review:
+Before deployment, review authorization, environment,
+permissions, network exposure, data flows, licensing,
+costs, monitoring, recovery, and deletion.
 
-1. Organizational authorization.
-2. Target account, subscription, and environment.
-3. Identity permissions and secrets handling.
-4. Network exposure and external data flows.
-5. Product terms, licensing, and costs.
-6. Monitoring, recovery, and deletion procedures.
-
-Public availability does not make an example safe for production.
+Public availability does not establish production suitability.
 
 ---
 
 ## 📚 Framework References
 
-The repository discusses concepts associated with AI risk management,
-cybersecurity governance, Zero-Trust architecture, secure development,
+Supporting material discusses concepts associated with AI risk management,
+cybersecurity governance, Zero Trust, secure development,
 and operational resilience.
 
-Supporting documents may reference NIST, OWASP, CIS, ISO/IEC,
-or applicable privacy and security requirements.
+Where NIST, OWASP, CIS, ISO/IEC, or other sources are referenced:
 
-For each assessment or implementation:
+- Identify the source and edition.
+- Explain the specific concept applied.
+- Distinguish conceptual mapping from implementation.
+- Review applicability and source updates.
+- Retain appropriate verification evidence.
 
-- Identify the source and edition used.
-- Explain the specific requirement or concept being applied.
-- Distinguish conceptual mapping from implemented controls.
-- Review source updates and organizational applicability.
-- Retain appropriate review and test evidence.
-
-Framework references do not establish complete coverage, certification,
-endorsement, legal compliance, or security effectiveness.
+References do not establish complete coverage, certification,
+endorsement, compliance, or control effectiveness.
 
 Healthcare-administrative examples do not authorize clinical use
 or patient-care decisions.
@@ -417,30 +477,28 @@ or patient-care decisions.
 Maintainers should:
 
 - Verify links and file descriptions.
-- Review technical assumptions and reference dates.
-- Keep maturity statements consistent with actual implementation.
-- Separate planned work from completed work.
-- Review examples for confidential or sensitive information.
+- Review assumptions and source dates.
+- Keep maturity claims consistent with actual contents.
+- Separate planned and completed work.
+- Review information-sharing permissions.
 - Record validation methods, results, and limitations.
 
-This README revision does not validate the underlying architecture,
-implement missing controls, or update linked documents automatically.
+README edits do not implement controls,
+update linked documents, or validate the architecture.
 
 ---
 
 ## ♻️ Reuse & Permissions
 
-The supplied repository description states that no repository-wide
-license file is currently present.
+Check the repository for an applicable license
+and review any file-specific or third-party notices.
 
-Before copying, adapting, redistributing, or commercially reusing
-materials, confirm the applicable permissions.
+If no applicable license or permission is provided,
+do not assume public access grants permission to copy,
+adapt, redistribute, or commercially reuse the materials.
 
-Public access alone is not a general reuse license.
-Third-party materials remain subject to their own terms.
-
-If a repository license is added later, update this section to match
-its actual scope and requirements.
+Request appropriate permission where needed.
+Preserve required attribution and notices.
 
 ---
 
@@ -448,15 +506,13 @@ its actual scope and requirements.
 
 **James D. McClain, MBA**
 
-My professional focus connects enterprise infrastructure and
-communications, service operations, cybersecurity governance,
-practical AI adoption, and technology education.
+Enterprise infrastructure and communications, service operations,
+cybersecurity governance, practical AI, and technology education.
 
 This portfolio demonstrates architecture reasoning and learning methods.
-It does not independently establish production implementation experience
-for every technology or pattern discussed.
+It does not establish production experience for every pattern discussed.
 
-The materials do not represent an employer, client, educational institution,
+Materials do not represent an employer, client, educational institution,
 technology provider, or certification body.
 
 ---
@@ -465,8 +521,8 @@ technology provider, or certification body.
 
 Part of the
 [James D. McClain Technology & Learning Lab](https://github.com/jdmc-services):
-enterprise infrastructure, communications, cybersecurity, practical AI,
-and workforce development.
+enterprise infrastructure, communications, cybersecurity,
+practical AI, and workforce development.
 
 - 📚 [Open Technology Learning Lab](https://github.com/jdmc-services/open-technology-learning-lab)
 - 🧰 [GitHub Portfolio & Skill-Validation Guide](https://github.com/jdmc-services/open-technology-learning-lab/blob/main/guides/github-portfolio-guide.md)
